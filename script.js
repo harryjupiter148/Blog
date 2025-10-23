@@ -10,7 +10,7 @@ const content6 = document.getElementById("content6");
 
 async function getBlogPosts() {
   try {
-    const response = await fetch("http://localhost:5500/api/posts");
+    const response = await fetch("/api/posts");
     const post = await response.json();
     console.log("Blog Post Data:", post);
     if (post.title) {
@@ -32,7 +32,7 @@ async function getBlogPosts() {
 getBlogPosts();
 
 async function verifyPosts() {
-  const posts = await fetch("http://localhost:5500/api/posts", {
+  const posts = await fetch("/api/posts", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
